@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: shiftswap
+      POSTGRES_PASSWORD: shiftswap
+      POSTGRES_DB: shiftswap
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shiftswap"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  db-data:

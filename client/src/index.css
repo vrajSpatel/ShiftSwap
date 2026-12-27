@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+
+@theme {
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --color-ink: #17233a;
+  --color-muted: #5a6579;
+  --color-line: #dce1e9;
+  --color-page: #f4f6f9;
+  --color-cashier: #f2b33d;
+  --color-front-desk: #7db1f8;
+  --color-housekeeping: #6cc9a1;
+  --color-stop: #b3261e;
+}
+
+body {
+  @apply bg-page text-ink antialiased;
+}
+
+@layer components {
+  .button {
+    @apply min-h-11 cursor-pointer rounded-lg bg-ink px-4 font-semibold text-white hover:bg-ink/85 disabled:cursor-default disabled:opacity-50;
+  }
+
+  .button-plain {
+    @apply min-h-11 cursor-pointer rounded-lg border border-line bg-white px-4 font-semibold hover:border-ink disabled:cursor-default disabled:opacity-50;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded-lg border border-muted/50 bg-white px-3;
+  }
+
+  /* A shift that is being given away */
+  .striped {
+    background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(255 255 255 / 0.6) 6px 12px);
+  }
+}
